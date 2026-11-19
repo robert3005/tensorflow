@@ -573,6 +573,23 @@ py_library(
 )
 
 py_library(
+    name = "vortex_dataset_ops",
+    srcs = [
+        "vortex_dataset_ops.py",
+    ],
+    strict_deps = True,
+    deps = [
+        "//tensorflow/python/data/ops:dataset_ops",
+        "//tensorflow/python/framework:dtypes",
+        "//tensorflow/python/framework:tensor_shape",
+        "//tensorflow/python/ops:script_ops",
+        "//tensorflow/python/ops/ragged:ragged_tensor",
+        "//tensorflow/python/util:tf_export",
+        "//third_party/py/numpy",
+    ],
+)
+
+py_library(
     name = "weighted_flat_map_op",
     srcs = [
         "weighted_flat_map_op.py",
@@ -641,6 +658,7 @@ py_library(
         ":snapshot",
         ":take_while_ops",
         ":unique",
+        ":vortex_dataset_ops",
         ":writers",
         "//tensorflow/python/data/ops:dataset_ops",
         "//tensorflow/python/data/ops:debug_mode",

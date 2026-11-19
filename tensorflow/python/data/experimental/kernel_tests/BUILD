@@ -754,6 +754,28 @@ tf_py_strict_test(
 )
 
 tf_py_strict_test(
+    name = "vortex_dataset_test",
+    size = "small",
+    srcs = ["vortex_dataset_test.py"],
+    tags = [
+        # Requires the vortex-data (0.94.0 or later) and pyarrow packages, which are
+        # not in the build.
+        "manual",
+        "no_oss",
+    ],
+    deps = [
+        "//tensorflow/python/data/experimental/ops:vortex_dataset_ops",
+        "//tensorflow/python/data/kernel_tests:test_base",
+        "//tensorflow/python/framework:combinations",
+        "//tensorflow/python/framework:dtypes",
+        "//tensorflow/python/ops/ragged:ragged_tensor",
+        "//tensorflow/python/platform:client_testlib",
+        "//third_party/py/numpy",
+        "@absl_py//absl/testing:parameterized",
+    ],
+)
+
+tf_py_strict_test(
     name = "weighted_flat_map_test",
     srcs = ["weighted_flat_map_test.py"],
     deps = [

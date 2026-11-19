@@ -85,6 +85,10 @@ tf_module {
     argspec: "args=[\'start\', \'step\', \'dtype\'], varargs=None, keywords=None, defaults=[\'0\', \'1\', \"<dtype: \'int64\'>\"], "
   }
   member_method {
+    name: "VortexDataset"
+    argspec: "args=[\'paths\', \'batch_size\', \'columns\', \'filter\', \'shuffle\', \'seed\', \'drop_remainder\', \'num_shards\', \'shard_index\', \'num_parallel_reads\', \'memory_map\'], varargs=None, keywords=None, defaults=[\'None\', \'None\', \'False\', \'None\', \'False\', \'1\', \'0\', \'4\', \'True\'], "
+  }
+  member_method {
     name: "assert_cardinality"
     argspec: "args=[\'expected_cardinality\'], varargs=None, keywords=None, defaults=None"
   }
